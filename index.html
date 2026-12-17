@@ -567,15 +567,16 @@ h1 {
 
     <section class="score" aria-label="학습 현황">
       <svg id="meter" class="meter" viewBox="0 0 64 80" aria-hidden="true">
-        <line class="gridline" x1="10" y1="22" x2="56" y2="22"/>
-        <line class="gridline" x1="10" y1="34" x2="56" y2="34"/>
-        <line class="gridline" x1="10" y1="46" x2="56" y2="46"/>
-        <line class="gridline" x1="10" y1="58" x2="56" y2="58"/>
-        <polygon id="meterFill" class="fill" points="10,72 10,72 10,72" opacity="0"/>
-        <line class="glass" x1="10" y1="72" x2="58" y2="72"/>
-        <line class="glass" x1="10" y1="72" x2="10" y2="10"/>
-        <line id="meterLine" class="strokefill" x1="10" y1="72" x2="10" y2="72"/>
-        <circle id="meterDot" class="dot" cx="10" cy="72" r="2.6" opacity="0"/>
+        <line class="gridline" x1="14" y1="26" x2="54" y2="26"/>
+        <line class="gridline" x1="14" y1="40" x2="54" y2="40"/>
+        <line class="gridline" x1="14" y1="54" x2="54" y2="54"/>
+        <polygon id="meterFill" class="fill" points="12,70 12,70 12,70" opacity="0"/>
+        <line class="glass" x1="12" y1="13" x2="12" y2="70"/>
+        <path style="fill:var(--ink-2);opacity:.85" d="M12 8.5l-3 5.6h6z"/>
+        <line class="glass" x1="12" y1="70" x2="54.5" y2="70"/>
+        <path style="fill:var(--ink-2);opacity:.85" d="M58.5 70l-5.6-3v6z"/>
+        <line id="meterLine" class="strokefill" x1="12" y1="70" x2="12" y2="70"/>
+        <circle id="meterDot" class="dot" cx="12" cy="70" r="2.4" opacity="0"/>
       </svg>
       <div class="score-body">
         <div class="score-top">
@@ -1119,18 +1120,18 @@ h1 {
 
   function renderMeter(ratio) {
     var r = Math.max(0, Math.min(1, ratio));
-    var y = (72 - 52 * r).toFixed(2);
+    var y = (70 - 52 * r).toFixed(2);
     var line = document.getElementById("meterLine");
     var area = document.getElementById("meterFill");
     var dot = document.getElementById("meterDot");
-    if (line) { line.setAttribute("x2", "58"); line.setAttribute("y2", y); }
+    if (line) { line.setAttribute("x2", "54"); line.setAttribute("y2", y); }
     if (dot) {
-      dot.setAttribute("cx", "58"); dot.setAttribute("cy", y);
+      dot.setAttribute("cx", "54"); dot.setAttribute("cy", y);
       dot.setAttribute("opacity", r > 0.02 ? "1" : "0");
     }
     if (area) {
-      area.setAttribute("points", "10,72 58," + y + " 58,72");
-      area.setAttribute("opacity", r > 0.02 ? ".72" : "0");
+      area.setAttribute("points", "12,70 54," + y + " 54,70");
+      area.setAttribute("opacity", r > 0.02 ? ".8" : "0");
     }
   }
 
