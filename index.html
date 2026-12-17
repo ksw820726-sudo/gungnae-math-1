@@ -612,6 +612,7 @@ h1 {
       </button>
     </div>
     <div class="q-list" id="qList"></div>
+    <noscript><p class="src" style="margin-top:14px">이 문제집은 자바스크립트로 동작해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
   </main>
 
   <footer class="foot">
@@ -1305,7 +1306,10 @@ h1 {
     var s = state[qid];
     var live = $("#live");
     if (live && s) {
-      live.textContent = (s.correct ? "정답입니다. " : "오답입니다. 정답은 " + MARKS[q.answer] + "번입니다. ") + q.why;
+      /* 화면 낭독기에는 태그가 아닌 글자만 전달한다 */
+      var plain = document.createElement("div");
+      plain.innerHTML = q.why;
+      live.textContent = (s.correct ? "정답입니다. " : "오답입니다. 정답은 " + MARKS[q.answer] + "번입니다. ") + plain.textContent;
     }
   }
 
